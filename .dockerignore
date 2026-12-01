@@ -1,0 +1,11 @@
+**
+!Dockerfile
+!package.json
+!package-lock.json
+!local.js
+!return/
+!return/**
+!opencall/
+!opencall/**
+**/.env*
+**/.git

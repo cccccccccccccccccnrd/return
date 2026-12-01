@@ -96,8 +96,9 @@ const devices = [
   //   offline: true
   // },
   {
-    url: 'https://v2.finder-portal.com/stand-alone-page/viewmode_1011115941_03a1c388af99247710459ed3a02c1e108862abcb',
-    dropoff: 21
+     url: 'https://v2.finder-portal.com/stand-alone-page/viewmode_1011115941_03a1c388af99247710459ed3a02c1e108862abcb',
+     dropoff: 21,
+     offline: true
   }
 ]
 
@@ -258,6 +259,7 @@ async function fetchDevices (offline) {
         // const cookie = await getCookie(device.url)
         // const routes = await getAllRoutes(id, cookie)
         const routes = await getAllRoutes(id)
+	console.log('woza', routes)
 
         if (!state.devices[id]) {
           devices[id] = {}
@@ -308,7 +310,7 @@ async function observe () {
 async function update (offline) {
   try {
     await fetchDevices(offline)
-    observe()
+   // observe()
   } catch (error) {
     console.log('error while fetching devices', error)
   }

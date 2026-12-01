@@ -1,0 +1,21 @@
+name: return-local
+services:
+  web:
+    build: .
+    init: true
+    environment:
+      LISTEN_HOST: 0.0.0.0
+    ports:
+      - "127.0.0.1:2224:2224"
+    volumes:
+      - type: bind
+        source: ./dump.json
+        target: /app/dump.json
+        read_only: true
+        bind:
+          create_host_path: false
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:2224/healthz').then(r => { if (!r.ok) process.exit(1) }).catch(() => process.exit(1))"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
